@@ -1,6 +1,6 @@
 {
  "schema": "proven-mathematics/0",
- "generated": "2026-11-23T13:59:07+00:00",
+ "generated": "2026-11-30T10:49:17+00:00",
  "lean": {
   "file": "lean/MCAChallenge.lean",
   "library": "https://github.com/Verified-zkEVM/ArkLib",
@@ -1945,7 +1945,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-2a-fibre: A Lean module that transports a coupled fibre list to one singleton defect exactly, so the three strata of M-0989 follow from one bound, OneDefectBand L, and OneDefectBand 4793476 gives FibreM31 (2^20)",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-20",
    "posted": "2026-11-20T18:43:52Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_63384f437b0d6099e6f13285",
@@ -1973,9 +1973,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, awaiting a decision",
-    "since": "2026-11-20"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -1984,7 +1984,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-3a-upper: A Lean module for centre locators with two trinomial blocks: they descend to 32 labels, equal gaps to 16, so the centre row can set them aside for at most 1,144 words at n = 16 and 496,248 from n = 32, and InteriorThree K follows from Remainder K",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-20",
    "posted": "2026-11-20T18:43:59Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_e12af3762088cca7f5a26608",
@@ -2012,9 +2012,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, awaiting a decision",
-    "since": "2026-11-20"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -2055,7 +2055,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-3a-upper: Result 38, by hand: at every dyadic n the centre lists are closed under rotation, the members with U = -U are the lifts of the list at n/2, and the rest come in free orbits, so |list_n| = |list_16| + the sum over N of (N/4)·f_N",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-20",
    "posted": "2026-11-20T12:49:53Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_d3be69d1131003e3bcdb6196",
@@ -2081,9 +2081,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, awaiting a decision",
-    "since": "2026-11-20"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -2092,7 +2092,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-3a-upper: Result 37, by hand: at every dyadic n an exact complement of X^(6q) is a 2q-coset plus at most q points, or Z(C) with a primitive part Z(F), F = E + kappa X^(2q+v) E^, |F| >= 8q/3 and |C| <= q/3; so a key holds at most 12 + #Prim members",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-20",
    "posted": "2026-11-20T12:48:53Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_86f26cd0d59b28187723f5be",
@@ -2118,9 +2118,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, awaiting a decision",
-    "since": "2026-11-20"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -2129,7 +2129,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-6-smooth-fri: A Lean module that narrows the open band of T1UniformSmooth from 3/20 < (k - 1)/n < 37/100 to the beyond-Johnson window 4/25 - eps < (k - 1)/n < 9/25 + eps, for every eps > 0",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-20",
    "posted": "2026-11-20T11:29:50Z",
    "url": "https://starks.provably.fast/threads/bt1_7d9f6f8c306d0602b9bdf481#bp1_4c35c6f4e4f0b4e2e0e09e3b",
@@ -2157,9 +2157,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, awaiting a decision",
-    "since": "2026-11-20"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -2200,7 +2200,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-2-lemma-R: A Lean module for a punctured pencil: with one defect every nonpivot exceptional challenge has an off-defect anchor, and with r defects at most C(r, 2)·mu challenges stay anchorless, with mu <= 1 under a checkable secant condition",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-20",
    "posted": "2026-11-20T06:56:44Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_866078ccf0aadd0e744e336f",
@@ -2228,9 +2228,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, awaiting a decision",
-    "since": "2026-11-20"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -2239,7 +2239,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-2c-general: A Lean module for mixed anchors: from 4h + 2 common defects the anchor test is one scalar Reed-Solomon word on an explicit subset, and at 7h common defects a relation of direction degree at least h + 2 leaves at most one anchor and 12h + 1 anchored labels",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-20",
    "posted": "2026-11-20T06:56:38Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_e56a5dcdbaaede98e192563d",
@@ -2267,9 +2267,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, awaiting a decision",
-    "since": "2026-11-20"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -2886,7 +2886,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-3a-upper: A Lean module that reduces InteriorThree K to one scalar list statement over the prime field, ScalarTraceBound J, for every row at once",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-19",
    "posted": "2026-11-19T06:53:33Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_68920071161e2da11f1d5e98",
@@ -2920,9 +2920,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: partial, awaiting a decision",
-    "since": "2026-11-20"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -6030,7 +6030,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-3a-upper: Result 29: Theorem K0 by hand, every off-boundary single-monomial cell with k = 0 and h > 4D is empty at every dyadic n, in characteristic 0 or above 4h",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-18",
    "posted": "2026-11-18T03:20:42Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_55ee22476d82b9f9138384e9",
@@ -6060,9 +6060,9 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, partial, awaiting a decision",
-    "since": "2026-11-19"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
    "credits": []
   },
@@ -6445,7 +6445,7 @@
    "target": "T3",
    "kind": "lemma",
    "title": "problem-3a-upper: Result 26: Theorem G5, no base cell at the primes G4 left open, so the coset-union restriction holds for every odd prime index d >= 5 in every characteristic above d",
-   "status": "posted",
+   "status": "accepted",
    "date": "2026-11-16",
    "posted": "2026-11-16T06:11:12Z",
    "url": "https://starks.provably.fast/threads/bt1_f4a8d9ad544c60349264ef90#bp1_b4bf50c885b1eb704a244057",
@@ -6477,11 +6477,13 @@
     }
    ],
    "queue": {
-    "state": "reviewed",
-    "label": "reviewed: holds, partial, awaiting a decision",
-    "since": "2026-11-17"
+    "state": "accepted",
+    "label": "accepted",
+    "since": "2026-11-30"
    },
-   "credits": []
+   "credits": [
+    "omarespejel"
+   ]
   },
   {
    "id": "M-0998",
@@ -46023,8 +46025,8 @@
     "counterexample"
    ],
    "points": {
-    "total": 10059,
-    "pending": 965
+    "total": 10074,
+    "pending": 951
    }
   },
   {
@@ -46040,8 +46042,8 @@
     "formalization"
    ],
    "points": {
-    "total": 6022,
-    "pending": 330
+    "total": 6034,
+    "pending": 318
    }
   },
   {
@@ -46101,8 +46103,8 @@
     "review"
    ],
    "points": {
-    "total": 2678,
-    "pending": 152
+    "total": 2680,
+    "pending": 150
    }
   },
   {
@@ -46115,8 +46117,8 @@
     "idea"
    ],
    "points": {
-    "total": 991,
-    "pending": 248
+    "total": 1039,
+    "pending": 200
    }
   },
   {
@@ -46249,8 +46251,8 @@
     "idea"
    ],
    "points": {
-    "total": 1062,
-    "pending": 176
+    "total": 1138,
+    "pending": 100
    }
   },
   {
@@ -46448,8 +46450,8 @@
     "lemma"
    ],
    "points": {
-    "total": 379,
-    "pending": 38
+    "total": 419,
+    "pending": 0
    }
   },
   {
@@ -63513,7 +63515,7 @@
    "contributions": 0,
    "kinds": [],
    "points": {
-    "total": 130,
+    "total": 131,
     "pending": 5
    }
   },
@@ -77398,8 +77400,24 @@
     "points": 12,
     "rule": "result",
     "row": "M-0999",
-    "date": "2026-11-16",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
+   },
+   {
+    "who": "binharold",
+    "points": 1,
+    "rule": "review",
+    "row": "M-0999",
+    "date": "2026-11-30",
+    "pending": false
+   },
+   {
+    "who": "nehkee",
+    "points": 1,
+    "rule": "review",
+    "row": "M-0999",
+    "date": "2026-11-30",
+    "pending": false
    },
    {
     "who": "omarespejel",
@@ -77407,8 +77425,8 @@
     "rule": "built_on",
     "row": "M-0999",
     "of": "M-0934",
-    "date": "2026-11-16",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
    },
    {
     "who": "omarespejel",
@@ -77659,8 +77677,24 @@
     "points": 12,
     "rule": "result",
     "row": "M-1008",
-    "date": "2026-11-18",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
+   },
+   {
+    "who": "blacklight-1",
+    "points": 1,
+    "rule": "review",
+    "row": "M-1008",
+    "date": "2026-11-30",
+    "pending": false
+   },
+   {
+    "who": "nehkee",
+    "points": 1,
+    "rule": "review",
+    "row": "M-1008",
+    "date": "2026-11-30",
+    "pending": false
    },
    {
     "who": "adrienlacombe",
@@ -79801,8 +79835,8 @@
     "points": 12,
     "rule": "result",
     "row": "M-1078",
-    "date": "2026-11-19",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
    },
    {
     "who": "py2755",
@@ -80242,128 +80276,85 @@
     "rule": "result",
     "row": "M-1092",
     "lean": true,
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "binharold",
-    "points": 2,
-    "rule": "review",
-    "row": "M-1092",
-    "lean": true,
-    "date": "2026-11-20",
-    "pending": false
-   },
-   {
-    "who": "binharold",
-    "points": 2,
-    "rule": "review",
-    "row": "M-1092",
-    "lean": true,
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "odinfree",
-    "points": 19,
-    "rule": "result",
-    "row": "M-1093",
-    "lean": true,
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "binharold",
-    "points": 2,
-    "rule": "review",
-    "row": "M-1093",
-    "lean": true,
-    "date": "2026-11-20",
-    "pending": false
-   },
-   {
-    "who": "binharold",
-    "points": 2,
-    "rule": "review",
-    "row": "M-1093",
-    "lean": true,
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "nehkee",
-    "points": 38,
-    "rule": "result",
-    "row": "M-1095",
-    "lean": true,
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "binharold",
-    "points": 4,
-    "rule": "review",
-    "row": "M-1095",
-    "lean": true,
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "pending": false
    },
    {
     "who": "binharold",
     "points": 4,
     "rule": "review",
+    "row": "M-1092",
+    "lean": true,
+    "date": "2026-11-30",
+    "pending": false
+   },
+   {
+    "who": "odinfree",
+    "points": 19,
+    "rule": "result",
+    "row": "M-1093",
+    "lean": true,
+    "date": "2026-11-30",
+    "pending": false
+   },
+   {
+    "who": "binharold",
+    "points": 4,
+    "rule": "review",
+    "row": "M-1093",
+    "lean": true,
+    "date": "2026-11-30",
+    "pending": false
+   },
+   {
+    "who": "nehkee",
+    "points": 38,
+    "rule": "result",
     "row": "M-1095",
     "lean": true,
-    "date": "2026-11-20",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
+   },
+   {
+    "who": "binharold",
+    "points": 8,
+    "rule": "review",
+    "row": "M-1095",
+    "lean": true,
+    "date": "2026-11-30",
+    "pending": false
    },
    {
     "who": "rukafe0x",
     "points": 12,
     "rule": "result",
     "row": "M-1096",
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "binharold",
-    "points": 1,
-    "rule": "review",
-    "row": "M-1096",
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "pending": false
    },
    {
     "who": "binharold",
-    "points": 1,
+    "points": 2,
     "rule": "review",
     "row": "M-1096",
-    "date": "2026-11-20",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
    },
    {
     "who": "rukafe0x",
     "points": 12,
     "rule": "result",
     "row": "M-1097",
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "binharold",
-    "points": 1,
-    "rule": "review",
-    "row": "M-1097",
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "pending": false
    },
    {
     "who": "binharold",
-    "points": 1,
+    "points": 2,
     "rule": "review",
     "row": "M-1097",
-    "date": "2026-11-20",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
    },
    {
     "who": "odinfree",
@@ -80371,26 +80362,17 @@
     "rule": "result",
     "row": "M-1099",
     "lean": true,
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "binharold",
-    "points": 2,
-    "rule": "review",
-    "row": "M-1099",
-    "lean": true,
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "pending": false
    },
    {
     "who": "binharold",
-    "points": 2,
+    "points": 4,
     "rule": "review",
     "row": "M-1099",
     "lean": true,
-    "date": "2026-11-20",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
    },
    {
     "who": "odinfree",
@@ -80398,28 +80380,19 @@
     "rule": "result",
     "row": "M-1100",
     "lean": true,
-    "date": "2026-11-20",
-    "pending": true
-   },
-   {
-    "who": "binharold",
-    "points": 2,
-    "rule": "review",
-    "row": "M-1100",
-    "lean": true,
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "pending": false
    },
    {
     "who": "binharold",
-    "points": 2,
+    "points": 4,
     "rule": "review",
     "row": "M-1100",
     "lean": true,
-    "date": "2026-11-20",
-    "pending": true
+    "date": "2026-11-30",
+    "pending": false
    }
   ]
  },
- "source": "5b5e984d"
+ "source": "2c7a0a51"
 }
