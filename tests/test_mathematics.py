@@ -240,6 +240,7 @@ class RulesV2(unittest.TestCase):
         self.assertEqual(t["rules"]["scoring"]["v7"]["weights"]["problem-8-small-field"], 1)
         self.assertEqual(t["rules"]["mode"]["v76"]["post"], "bp1_80096698f8982ea1bfc94fa1")
         self.assertEqual(t["rules"]["mode"]["v77"]["since"], "2026-12-04")
+        self.assertEqual(t["rules"]["mode"]["v77"]["post"], "bp1_d2eb58d60109f512622b59d0")
         self.assertIn("port-LIST32", [c["id"] for c in t["rules"]["claim_board"]])
         self.assertEqual(len(t["rules"]["void_reviews"]["post_ids"]), 42)
         self.assertIn("lift-lemma-R", [c["id"] for c in t["rules"]["claim_board"]])
