@@ -303,6 +303,95 @@ def InteriorThree (K : ℕ) : Prop :=
         NativeListBound D (2 ^ (r - 1)) (5 * 2 ^ (r - 3))
           (∑ i, Polynomial.C (a i) * X ^ m i + R) (K * 2 ^ r)
 
+/-! ## Rules v7.7, problem 6: the open form under `T3Goal` and its two sub-questions
+
+`NonInvariantBoundAffine C₀ D₀` replaces the open statement of bp1_8ba3ca28, whose form with at most
+`8 n` fails for every starting size up to `64` (seq 15454). At rate `1/2` and agreement at least
+`5n/8` on a smooth domain with `8 ≤ n`, over every field of characteristic `0` or above `k - 1`:
+outside at most `C₀ n + D₀` challenges, every polynomial of degree below `k` that agrees with the line
+in at least `A` places, on a set not closed under `x ↦ -x`, splits as `P₀ + z P₁` with the same
+agreement set for `f` and `g`. With `C₀ < 8` it gives `T3Goal`
+(`NonInvariantAffine.t3Goal_of_solution`, in the organiser's module posted with rules v7.7).
+`NonInvariantBoundAffineOn Φ` is the same statement for the lines of a class `Φ` (sub-question b).
+`PairListBound C D` bounds the pairs `(P₀, P₁)` of degree below `k` that agree with both words on at
+least `A - 1` common points, on lines where no nonzero combination of the two words is a codeword
+(sub-question a). Without that condition `f = 0` gives 715 pairs at `n = 16` and no bad challenge
+(seq 15475). -/
+
+/-- A class of lines: a predicate on the field, the size, the domain and the two words. -/
+abbrev LineClass : Type (u + 1) :=
+  ∀ (F : Type u) [Field F] (n : ℕ), (Fin n ↪ F) → (Fin n → F) → (Fin n → F) → Prop
+
+/-- The open form under `T3Goal` (rules v7.7): outside at most `C₀ n + D₀` challenges, every close
+polynomial whose agreement set is not closed under `x ↦ -x` splits with the exact common agreement
+set. A result supplies `C₀ < 8` and `D₀`. -/
+def NonInvariantBoundAffine (C₀ D₀ : ℝ) : Prop :=
+  ∀ (F : Type u) [Field F] [DecidableEq F] (n k A : ℕ), 8 ≤ n → 2 * k = n →
+    5 * n ≤ 8 * A → A ≤ n → (ringChar F = 0 ∨ k - 1 < ringChar F) →
+    ∀ (domain : Fin n ↪ F), IsSmoothDomain domain →
+    ∀ f g : Fin n → F,
+      ∃ excNon : Finset F, (excNon.card : ℝ) ≤ C₀ * (n : ℝ) + D₀ ∧
+        ∀ z ∉ excNon, ∀ P : F[X], P.degree < k →
+          A ≤ (polynomialAgreementSet domain (fun i ↦ f i + z * g i) P).card →
+          ¬ (∀ i ∈ polynomialAgreementSet domain (fun i ↦ f i + z * g i) P,
+              ∀ j : Fin n, domain j = -domain i →
+                j ∈ polynomialAgreementSet domain (fun i ↦ f i + z * g i) P) →
+          ∃ P₀ P₁ : F[X], P₀.degree < k ∧ P₁.degree < k ∧ P = P₀ + C z * P₁ ∧
+            polynomialAgreementSet domain (fun i ↦ f i + z * g i) P =
+              commonPolynomialAgreementSet domain f g P₀ P₁
+
+/-- Sub-question (b) of rules v7.7: `NonInvariantBoundAffine` on the lines of a class `Φ`. -/
+def NonInvariantBoundAffineOn (Φ : LineClass.{u}) (C₀ D₀ : ℝ) : Prop :=
+  ∀ (F : Type u) [Field F] [DecidableEq F] (n k A : ℕ), 8 ≤ n → 2 * k = n →
+    5 * n ≤ 8 * A → A ≤ n → (ringChar F = 0 ∨ k - 1 < ringChar F) →
+    ∀ (domain : Fin n ↪ F), IsSmoothDomain domain →
+    ∀ f g : Fin n → F, Φ F n domain f g →
+      ∃ excNon : Finset F, (excNon.card : ℝ) ≤ C₀ * (n : ℝ) + D₀ ∧
+        ∀ z ∉ excNon, ∀ P : F[X], P.degree < k →
+          A ≤ (polynomialAgreementSet domain (fun i ↦ f i + z * g i) P).card →
+          ¬ (∀ i ∈ polynomialAgreementSet domain (fun i ↦ f i + z * g i) P,
+              ∀ j : Fin n, domain j = -domain i →
+                j ∈ polynomialAgreementSet domain (fun i ↦ f i + z * g i) P) →
+          ∃ P₀ P₁ : F[X], P₀.degree < k ∧ P₁.degree < k ∧ P = P₀ + C z * P₁ ∧
+            polynomialAgreementSet domain (fun i ↦ f i + z * g i) P =
+              commonPolynomialAgreementSet domain f g P₀ P₁
+
+/-- The pairs of polynomials of degree below `k` that agree with both words on at least `m` common
+points. -/
+def commonPairs {F : Type*} [Field F] [DecidableEq F] {n : ℕ} (domain : Fin n ↪ F) (k m : ℕ)
+    (f g : Fin n → F) : Set (F[X] × F[X]) :=
+  {p | p.1.degree < k ∧ p.2.degree < k ∧ m ≤ (commonPolynomialAgreementSet domain f g p.1 p.2).card}
+
+/-- No nonzero combination `a f + b g` of the two words is a codeword. -/
+def LineNondegenerate {F : Type*} [Field F] {n : ℕ} (domain : Fin n ↪ F) (k : ℕ)
+    (f g : Fin n → F) : Prop :=
+  ∀ a b : F, a ≠ 0 ∨ b ≠ 0 → ¬ Explained domain k (fun i ↦ a * f i + b * g i) Finset.univ
+
+/-- Sub-question (a) of rules v7.7: on the nondegenerate lines of `T3Goal`'s shape, at most `C n + D`
+pairs agree with both words on at least `A - 1` common points. -/
+def PairListBound (C D : ℝ) : Prop :=
+  ∀ (F : Type u) [Field F] [DecidableEq F] (n k A : ℕ), 8 ≤ n → 2 * k = n →
+    5 * n ≤ 8 * A → A ≤ n → (ringChar F = 0 ∨ k - 1 < ringChar F) →
+    ∀ (domain : Fin n ↪ F), IsSmoothDomain domain →
+    ∀ f g : Fin n → F, LineNondegenerate domain k f g →
+      (commonPairs domain k (A - 1) f g).Finite ∧
+      ((commonPairs domain k (A - 1) f g).ncard : ℝ) ≤ C * (n : ℝ) + D
+
+/-! ## Rules v7.7, problem 7: the error of a logarithmic-derivative lookup
+
+`LogUpSoundness`: when a list `f` has an entry outside the table `t`, then for any multiplicities `m`
+the challenges `z` off the poles at which `Σ 1 / (z - fᵢ) = Σ mⱼ / (z - tⱼ)` form a set of at most
+`|f| + |t| - 1` elements, over every field of characteristic `0` or above `|f|`. Divided by the size
+of the field, it is the soundness error of the lookup argument. -/
+
+/-- The error bound of a logarithmic-derivative lookup, with its characteristic condition. -/
+def LogUpSoundness : Prop :=
+  ∀ (F : Type u) [Field F] [DecidableEq F] (f t m : List F), m.length = t.length →
+    (ringChar F = 0 ∨ f.length < ringChar F) → ¬ (∀ v ∈ f, v ∈ t) →
+    ∃ S : Finset F, S.card + 1 ≤ f.length + t.length ∧
+      ∀ z : F, z ∉ f → z ∉ t →
+        (f.map fun v ↦ (z - v)⁻¹).sum = ((t.zip m).map fun p ↦ p.2 * (z - p.1)⁻¹).sum → z ∈ S
+
 /-! ## Baselines: what ArkLib proves today, in the same shape -/
 
 /-- `LineExactAgreementBound` does not depend on the decidable-equality instance. -/

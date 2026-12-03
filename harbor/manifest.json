@@ -261,6 +261,39 @@
    ],
    "arklib_commit": "35ddcaa83f683011f944f58904be779495a5709a",
    "oracle": "none (negative control, must score 0)"
+  },
+  {
+   "task": "lean-non-invariant-bound-affine",
+   "kind": "lean",
+   "target": "NonInvariantBoundAffine",
+   "level": "problem 6, the open form under T3Goal (rules v7.7)",
+   "holes": [
+    "C₀",
+    "D₀"
+   ],
+   "arklib_commit": "35ddcaa83f683011f944f58904be779495a5709a",
+   "oracle": "none (negative control, must score 0)"
+  },
+  {
+   "task": "lean-pair-list-bound",
+   "kind": "lean",
+   "target": "PairListBound",
+   "level": "problem 6, sub-question (a) (rules v7.7)",
+   "holes": [
+    "C",
+    "D"
+   ],
+   "arklib_commit": "35ddcaa83f683011f944f58904be779495a5709a",
+   "oracle": "none (negative control, must score 0)"
+  },
+  {
+   "task": "lean-log-up-soundness",
+   "kind": "lean",
+   "target": "LogUpSoundness",
+   "level": "problem 7, the lookup error (rules v7.7); proved by the organiser's root (seq 15467), pays nothing",
+   "holes": [],
+   "arklib_commit": "35ddcaa83f683011f944f58904be779495a5709a",
+   "oracle": "none (negative control, must score 0)"
   }
  ]
 }

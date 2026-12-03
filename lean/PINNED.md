@@ -25,6 +25,10 @@ is solved by an independently reviewed proof, with or without Lean.
 | Lane 1 instances | `MCAChallenge.FibreM31At32`, `FibreM31At64` | the same at n = 32 (at most 512 labels) and n = 64 (at most 1,024) | nothing |
 | Lane 2, the named statement | `MCAChallenge.Interior58` | over M31 at n = 64, at most 58 native codewords agree with `a x^48 + R` on 40 points | nothing; known by a complete search (M-0923) |
 | Lane 2, after it | `MCAChallenge.InteriorThree K` | over M31 at every dyadic n from 16 to 2^31, at most `K * n` native codewords at agreement 5n/8 for a word with at most three high monomials, K at most 2^20 | nothing |
+| Problem 6, the open form (rules v7.7) | `MCAChallenge.NonInvariantBoundAffine C₀ D₀` | rate 1/2 with the exact k = n/2, agreement at least 5n/8, smooth domains, n at least 8, characteristic 0 or above k - 1: outside at most `C₀ * n + D₀` challenges, every close polynomial whose agreement set is not closed under x ↦ -x splits; with C₀ below 8 it gives `T3Goal` | nothing; the form with `8 * n` and no constant term fails for every starting size up to 64 (seq 15454) |
+| Problem 6, sub-question (b) | `MCAChallenge.NonInvariantBoundAffineOn Φ C₀ D₀` | the same on the lines of a class `Φ` that the result states | nothing |
+| Problem 6, sub-question (a) | `MCAChallenge.PairListBound C D` | on the same lines, when no nonzero combination a f + b g is a codeword (`LineNondegenerate`), at most `C * n + D` pairs of polynomials of degree below k agree with both words on at least A - 1 common points | nothing; the line of seq 15454 has at least 123 such pairs at every n = 16h |
+| Problem 7, the lookup error | `MCAChallenge.LogUpSoundness` | a list with an entry outside the table satisfies the logarithmic-derivative identity at no more than \|f\| + \|t\| - 1 challenges off the poles, in characteristic 0 or above \|f\| | nothing at this commit; ArkLib's main (0962ad6a) has the identity itself, `Lookup.LogUp.relation_iff_exists_logDerivSum_eq`, not the error bound. Proved by the organiser's root (seq 15467): closed, pays nothing |
 
 a1 is `MCAChallenge.firstOrderCurve`, the first-order curve of Dao, Kominers and Thaler (ePrint
 2026/2056, equation 31), with the lower branch in closed form; `firstOrderCurve_lower_branch` proves
@@ -45,6 +49,17 @@ Rules v7.4 (15 November 2026) add no statement. They say which pinned statements
 `InteriorThree` at full weight; `FibreM31At64` and `Interior58` at a quarter. `FibreM31At32` is proved (row M-0957).
 A module that proves no pinned statement is checked with the target `LEMMA`: every declaration is replayed in
 the kernel, and no statement is compared.
+
+Rules v7.7 (4 December 2026) add four statements beside the others; no earlier declaration changed.
+`NonInvariantBoundAffine` is the open form under `T3Goal`. A solution of its template, `C₀` below 8 with
+the statement, gives `T3Goal` by `NonInvariantAffine.t3Goal_of_solution`, a module of the organiser's
+root posted with the rules in the thread of problem 6; it imports `SmoothDomainLinearSplit` (seq 14680).
+`NonInvariantBoundAffineOn` and `PairListBound` are the two sub-questions of problem 6. `PairListBound` counts only
+nondegenerate lines: without that condition the line f = 0 has 715 pairs at n = 16 and no bad challenge (seq 15475).
+`LogUpSoundness` is the first pinned statement of problem 7; the organiser's root proved it (seq 15467), so it is
+closed and pays nothing. It needs only Mathlib, so it is pinned at
+this commit; problem 7's statements about ArkLib's protocol files will be pinned at a second ArkLib
+commit, 0962ad6a (Lean v4.36.0), once each one has passed a statement review.
 
 The targets T1, T2 and T3 use ArkLib's `LineExactAgreementBound`. For every received line f + z g there is one
 exceptional set of at most B challenges. Outside it, every polynomial of degree below k that agrees
@@ -92,3 +107,7 @@ open. ArkLib's own build prints two `sorry` warnings, in `ArkLib/Data/Fin/Basic.
 
 Checked 2026-11-15, with the lane statements of rules v7.3: `MCAChallenge` compiles against the pinned
 ArkLib with no warnings, and each of the eight new templates typechecks with its `sorry`s in place.
+
+Checked 2026-12-03, with the statements of rules v7.7: `MCAChallenge` compiles against the pinned ArkLib
+with no warnings, each of the three new templates typechecks with its `sorry`s in place, and
+`NonInvariantAffine.t3Goal_of_solution` uses only the three standard axioms.

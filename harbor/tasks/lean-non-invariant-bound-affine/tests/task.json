@@ -1,0 +1,18 @@
+{
+  "challenge": "NonInvariantBoundAffine",
+  "comparator": {
+    "theorem_names": [
+      "solution"
+    ],
+    "definition_names": [
+      "C\u2080",
+      "D\u2080"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "grade_timeout_sec": 6300
+}
