@@ -95,6 +95,18 @@
       {
         "name": "lean-t2-smooth",
         "path": "tasks/lean-t2-smooth"
+      },
+      {
+        "name": "lean-non-invariant-bound-affine",
+        "path": "tasks/lean-non-invariant-bound-affine"
+      },
+      {
+        "name": "lean-pair-list-bound",
+        "path": "tasks/lean-pair-list-bound"
+      },
+      {
+        "name": "lean-log-up-soundness",
+        "path": "tasks/lean-log-up-soundness"
       }
     ]
   }

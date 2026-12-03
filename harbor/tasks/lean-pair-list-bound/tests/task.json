@@ -1,0 +1,18 @@
+{
+  "challenge": "PairListBound",
+  "comparator": {
+    "theorem_names": [
+      "solution"
+    ],
+    "definition_names": [
+      "C",
+      "D"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "grade_timeout_sec": 6300
+}

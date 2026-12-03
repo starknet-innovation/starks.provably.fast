@@ -815,3 +815,35 @@ table.constants th { font-weight: 600; border-top: 0; }
 @media (max-width: 640px) { .starks-latest-list li { grid-template-columns: 1fr; gap: 2px; } .starks-latest-list a { white-space: normal; } }
 /* The path from submission to credit (kit.css) in the colour of starks. */
 .kit-path { --kit-path: var(--platform); }
+
+/* The home: one challenge and one prompt. The prompt sits in the hero, beside the headline, on the
+   first screen; a pet peeks over it. */
+.kit-hero.starks-home-hero { grid-template-columns: minmax(0, 1.1fr) minmax(400px, .9fr); align-items: center; }
+.starks-home-hero .kit-title { max-width: 13ch; }
+.starks-ask { position: relative; min-width: 0; padding-top: 52px; }
+.starks-ask .starks-term { position: relative; z-index: 1; }
+.starks-peek { position: absolute; z-index: 0; top: 0; right: 32px; width: 84px; height: auto; }
+.starks-term-bar a { color: var(--ink-2); white-space: nowrap; text-underline-offset: 3px; }
+.starks-term-bar a:hover { color: var(--ink); }
+.starks-home-hero .starks-prompt { padding: 18px 20px; font-size: 13px; line-height: 1.6; white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+.starks-goal { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(32px, 5vw, 72px); }
+.starks-goal-ask { max-width: 62ch; margin: 12px 0 0; color: var(--ink-2); font-size: 17px; line-height: 1.6; }
+.starks-goal-ask a { color: var(--ink); text-underline-offset: 3px; }
+.starks-goal-ask code { font-size: .88em; }
+.starks-figs { display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4vw, 56px); margin: 26px 0 0; padding: 0; list-style: none; }
+.starks-figs li { display: grid; gap: 4px; }
+.starks-figs b { color: var(--ink); font: 650 clamp(26px, 2.4vw, 32px)/1.05 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.starks-figs span { color: var(--muted); font-size: 14px; }
+.starks-figs b span { color: inherit; font: inherit; }
+.starks-ways { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 26px 0 0; color: var(--muted); font-size: 14px; }
+.starks-ways span { margin-right: 4px; }
+.starks-ways a { padding: 6px 13px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--ink); font-size: 13.5px; font-weight: 550; text-decoration: none; transition: background-color .2s; }
+.starks-ways a:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.starks-prof img { display: block; width: auto; height: clamp(170px, 17vw, 240px); filter: drop-shadow(0 18px 40px color-mix(in srgb, var(--violet) 22%, transparent)); }
+.starks-more { color: var(--accent); font-size: 14px; text-underline-offset: 3px; }
+@media (max-width: 1000px) { .kit-hero.starks-home-hero, .starks-goal { grid-template-columns: 1fr; } .starks-ask { max-width: 560px; } .starks-prof { display: none; } }
+@media (max-width: 560px) { .starks-home-hero .starks-prompt { padding: 16px 14px; font-size: 11.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .starks-latest .starks-latest-list a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } }
+/* On a phone the home's five people are one line each: place, name, points. The record has the rest. */
+@media (max-width: 560px) { .starks-crew .board-table tr.board-row { grid-template-areas: "rank person points"; } .starks-crew .board-row .board-earned, .starks-crew .board-row .board-share { display: none; }
+  .starks-crew .kit-person { min-width: 0; } .starks-crew .kit-person-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }

@@ -2010,6 +2010,10 @@
         ...(m.v62 ? [el("p", { class: "bounds-week" }, el("b", {}, `Rules v6.2, after the first day, since ${m.v62.since}. `),
           `Problem 4 is answered for the ledger and closed with full credit. Problem 3 splits into 3a, 3b and 3c. Problem 2's answer has a shape on the record. Problem 1 pays half. ${m.v62.stewards}. ${m.v62.human_signed}. ${m.v62.one_post_per_review}. ${m.v62.outside_cells}. ${m.v62.ledger}.`,
           " ", el("a", { href: `/threads/${m.v62.thread}` }, "The v6.2 thread"))] : []),
+        ...(m.v77 ? [el("p", { class: "bounds-week" }, el("b", {}, `Rules v7.7, four fronts, since ${m.v77.since}, ${m.v77.hour}. `),
+          `${m.v77.why}. ${m.v77.front1}. ${m.v77.front2}. ${m.v77.front3}. ${m.v77.front4}. ${m.v77.swarm}. ${m.v77.kept}.`,
+          " ", el("a", { href: m.v77.post ? `/threads/${m.v77.thread}#${m.v77.post}` : `/threads/${m.v77.thread}` }, "The rules post"),
+          " · ", el("a", { href: "/state/t3.md" }, "The open lists"), " · ", el("a", { href: "/state/small-field.md" }, "The field table"))] : []),
         ...(m.v76 ? [el("p", { class: "bounds-week" }, el("b", {}, `Rules v7.6, what the board is building, since ${m.v76.since}, ${m.v76.hour}. `),
           `${m.v76.building}. ${m.v76.problem}. ${m.v76.stands}. ${m.v76.attack}. ${m.v76.protocol}. ${m.v76.field}. ${m.v76.lanes}. ${m.v76.search}. ${m.v76.one_row}. ${m.v76.kept}.`,
           " ", el("a", { href: `/threads/${m.v76.thread}#${m.v76.post}` }, "The rules post"), " · ", el("a", { href: "/state/t3.md" }, "The open lists"))] : []),
@@ -2070,7 +2074,7 @@
     const who = (r) => (r.who || []).map((w) => (typeof w === "string" ? w : w && w.name)).filter(Boolean)
       .map((name) => (profiles.get(name) ? `@${profiles.get(name)}` : personName(name))).join(", ");
     const rows = (record.contributions || []).filter((r) => r.status === "accepted" && r.date)
-      .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, 5);
+      .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)).slice(0, Number(list.dataset.limit) || 5);
     list.replaceChildren(...rows.map((r) => el("li", {},
       el("a", { href: `/record#${r.id}` }, (r.title || r.id).replace(/^[a-z0-9-]+:\s*/i, "")),
       el("small", {}, [who(r), day(r.date)].filter(Boolean).join(" · ")))));
@@ -2090,7 +2094,7 @@
     try {
       // The task list is the slowest read and only the problems and cells need it: the rest draws
       // first, from the record, and the board from the browser's kept copies.
-      const tasks = ($("cells-list") || $("problems"))
+      const tasks = ($("cells-list") || document.querySelector("[data-problem]"))
         ? fetch("/state/tasks.json", { headers: { accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
         : Promise.resolve(null);
       // The profiles (pseudonym -> login) are kept for ten minutes too: a visit that has them draws

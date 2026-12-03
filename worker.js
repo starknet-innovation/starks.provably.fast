@@ -223,6 +223,10 @@ export default {
     if (read && url.pathname === EVENTS && !request.headers.has("authorization")) {
       return cachedEvents(request, ctx, () => forward(request, env, url, headers, false));
     }
+    // A page that holds a board names it, and an unchanged board comes back as a 304 with no body
+    // (services/auth edgeCached, tagged): quantum.provably.fast reads its 3 MB board every two minutes.
+    const held = read ? request.headers.get("if-none-match") : null;
+    if (held) headers["if-none-match"] = held;
     return forward(request, env, url, headers, write);
   },
 };

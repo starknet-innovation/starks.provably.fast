@@ -233,11 +233,13 @@ class RulesV2(unittest.TestCase):
         t = m.load_targets()
         self.assertEqual(t["rules"]["version"], 7)
         self.assertEqual(t["rules"]["scoring"]["since_sequence"], 6821)
-        self.assertEqual(len(t["rules"]["claim_board"]), 42)
+        self.assertEqual(len(t["rules"]["claim_board"]), 43)
         self.assertNotIn("problems", t["rules"])
-        self.assertEqual([c["id"] for c in t["rules"]["claim_board"] if c["port"] == "PROBLEM"], ["problem-1-n32-ceiling", "problem-2-lemma-R", "problem-2a-fibre", "problem-2b-star", "problem-2c-general", "problem-3-list-stwo", "problem-3a-L1", "problem-3a-upper", "problem-3b-interleaved", "problem-3c-charp", "problem-5-stwo-constants", "problem-6-smooth-fri", "problem-7-protocol", "problem-4-curve-stwo"])
+        self.assertEqual([c["id"] for c in t["rules"]["claim_board"] if c["port"] == "PROBLEM"], ["problem-1-n32-ceiling", "problem-2-lemma-R", "problem-2a-fibre", "problem-2b-star", "problem-2c-general", "problem-3-list-stwo", "problem-3a-L1", "problem-3a-upper", "problem-3b-interleaved", "problem-3c-charp", "problem-5-stwo-constants", "problem-6-smooth-fri", "problem-7-protocol", "problem-8-small-field", "problem-4-curve-stwo"])
         self.assertEqual(t["rules"]["scoring"]["v7"]["weights"]["problem-7-protocol"], 1)
+        self.assertEqual(t["rules"]["scoring"]["v7"]["weights"]["problem-8-small-field"], 1)
         self.assertEqual(t["rules"]["mode"]["v76"]["post"], "bp1_80096698f8982ea1bfc94fa1")
+        self.assertEqual(t["rules"]["mode"]["v77"]["since"], "2026-12-04")
         self.assertIn("port-LIST32", [c["id"] for c in t["rules"]["claim_board"]])
         self.assertEqual(len(t["rules"]["void_reviews"]["post_ids"]), 42)
         self.assertIn("lift-lemma-R", [c["id"] for c in t["rules"]["claim_board"]])
@@ -410,6 +412,44 @@ class RulesV7(unittest.TestCase):
             with self.assertRaisesRegex(m.RecordError, why):
                 m.validate(targets, [bad])
         m.validate(targets, [posted("M-0012", "problem-3a-upper", when=late, tier="quarter", pinned="Interior58")])
+
+    def test_rules_v77_problems_7_and_8_pay_and_the_new_statements_are_pinned(self):
+        targets = m.load_targets()
+        rules = targets["rules"]
+        v7 = rules["scoring"]["v7"]
+        self.assertEqual(v7["v7_7"]["since"], "2026-12-04T13:00:00Z")
+        # The organiser's root proved LogUpSoundness (seq 15467): it is closed and pays nothing.
+        self.assertIn("LogUpSoundness", v7["v7_4"]["proved_targets"])
+        self.assertNotIn("LogUpSoundness", v7["v7_4"]["full_targets"])
+        for cell in ("problem-7-protocol", "problem-8-small-field"):
+            self.assertIn(cell, rules["scoring"]["cells"])
+            self.assertIn(cell, v7["v7_1"]["cells"])
+            self.assertIn(cell, v7["v7_4"]["half_cells"])
+        # The survey of problem 7 pays the quarter rules v7.6 promised; before v7.7 its cell was missing.
+        survey = next(r for r in m.load_records() if r["id"] == "M-1184")
+        self.assertTrue(m.scored(survey, rules["scoring"]))
+        self.assertEqual(m.row_points(survey, rules)[0], 12)
+        late, posted = "2026-12-04T14:00:00Z", self.posted
+        paid = [(posted("M-0001", "problem-8-small-field", when=late, tier="quarter"), 12),
+                (posted("M-0002", "problem-8-small-field", when=late, tier="half"), 12),
+                (posted("M-0003", "problem-8-small-field", when=late, tier="half", bonus=["lean"]), 38),
+                # The open form under T3Goal is paid as T3Goal: full weight, Lean, doubled.
+                (posted("M-0005", "problem-6-smooth-fri", when=late, tier="full", pinned="NonInvariantBoundAffine",
+                        bonus=["lean", "moonshot"]), 150),
+                (posted("M-0006", "problem-6-smooth-fri", when=late, tier="full", pinned="BaseFieldPureOrderTwoStageQuadratic",
+                        bonus=["lean", "moonshot"]), 150)]
+        for paying, points in paid:
+            m.validate(targets, [paying])
+            self.assertEqual(m.row_points(paying, rules)[0], points, paying["id"])
+        for bad, why in [
+                (posted("M-0004", "problem-7-protocol", when=late, tier="full", pinned="LogUpSoundness", bonus=["lean"]),
+                 "a full-weight row proves a pinned statement at every n"),
+                (posted("M-0007", "problem-8-small-field", when=late, tier="full", pinned="FibreM31"), "pay full weight"),
+                (posted("M-0008", "problem-7-protocol", when=late, tier="full", pinned="LogUpSoundness", bonus=["lean", "moonshot"]),
+                 "the moonshot bonus is for"),
+                (posted("M-0009", "problem-6-smooth-fri", when=late, tier="half", pinned="PairListBound"), "pinned names a pinned Lean statement")]:
+            with self.assertRaisesRegex(m.RecordError, why):
+                m.validate(targets, [bad])
 
     def test_a_read_review_pays_nothing(self):
         base = {**row("M-0010", "lemma", who="alice", status="accepted"),
