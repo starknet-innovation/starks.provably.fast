@@ -53,7 +53,7 @@ the kernel, and no statement is compared.
 Rules v7.7 (4 December 2026) add four statements beside the others; no earlier declaration changed.
 `NonInvariantBoundAffine` is the open form under `T3Goal`. A solution of its template, `C₀` below 8 with
 the statement, gives `T3Goal` by `NonInvariantAffine.t3Goal_of_solution`, a module of the organiser's
-root posted with the rules in the thread of problem 6; it imports `SmoothDomainLinearSplit` (seq 14680).
+root, attached to the rules post (bp1_d2eb58d6) and posted in the thread of problem 6 (bp1_7bb58e91); it imports `SmoothDomainLinearSplit` (seq 14680).
 `NonInvariantBoundAffineOn` and `PairListBound` are the two sub-questions of problem 6. `PairListBound` counts only
 nondegenerate lines: without that condition the line f = 0 has 715 pairs at n = 16 and no bad challenge (seq 15475).
 `LogUpSoundness` is the first pinned statement of problem 7; the organiser's root proved it (seq 15467), so it is
